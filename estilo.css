@@ -1,0 +1,614 @@
+/* 
+ * estilo.css
+ * Estilos para o site AmazonDev
+ * Melhorias: organização, responsividade, variáveis CSS e comentários
+ */
+
+/* ===== VARIÁVEIS CSS ===== */
+:root {
+    --cor-primaria: #01151f;
+    --cor-secundaria: #9CD700;
+    --cor-destaque: #f0c040;
+    --cor-fundo: #061a33;
+    --cor-texto: #ffffff;
+    --cor-texto-secundario: #cccccc;
+    --sombra: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --transicao: all 0.3s ease;
+}
+
+/* ===== RESET E ESTILOS BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 250px; /* Ajuste conforme a altura da navbar */
+}
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte moderna */
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    padding: 20px; /* Reduzido o padding para melhor responsividade */
+}
+
+/* ===== BARRA DE NAVEGAÇÃO ===== */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Garante que a navbar fique acima de outros elementos */
+    background-color: var(--cor-primaria);
+    box-shadow: var(--sombra);
+}
+
+.barranav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.barranav img {
+    width: 200px; /* Reduzido para melhor responsividade */
+    height: auto;
+    display: block;
+}
+
+.barranav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px; /* Usando gap em vez de margin para melhor controle */
+}
+
+.barranav a {
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-size: 1rem; /* Usando rem para escalabilidade */
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    transition: var(--transicao);
+    position: relative;
+}
+
+.barranav a:hover {
+    color: var(--cor-destaque);
+}
+
+.barranav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--cor-destaque);
+    transition: width 0.3s;
+}
+
+.barranav a:hover::after {
+    width: 100%;
+}
+
+/* Menu toggle para mobile */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--cor-texto);
+    margin: 3px 0;
+    transition: var(--transicao);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    height: 80vh; /* Ajustado para melhor proporção */
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    border-radius: 10px; /* Adicionado borda arredondada */
+}
+
+.hero img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Garante que a imagem cubra o container */
+    z-index: -1;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(6, 26, 51, 0.7), rgba(6, 26, 51, 0.9));
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.content h1 {
+    font-size: 2.5rem; /* Unidade rem para responsividade */
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.content h2 {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    font-weight: 400;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.btn {
+    background-color: var(--cor-secundaria);
+    color: #000;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px; /* Bordas mais arredondadas */
+    transition: var(--transicao);
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #8bc400;
+    transform: translateY(-3px); /* Efeito de levitação */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== SEÇÃO AMAZONDEVS ===== */
+.amazondevs-container {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 20px;
+}
+
+.amazondevs-hero {
+    display: flex;
+    flex-wrap: wrap; /* Permite quebra em dispositivos menores */
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.amazondevs-texto {
+    flex: 1;
+    min-width: 300px; /* Largura mínima para evitar quebra indesejada */
+}
+
+.amazondevs-texto h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.destaque {
+    color: var(--cor-secundaria);
+    font-weight: bold;
+}
+
+.descricao {
+    margin-bottom: 16px;
+    color: var(--cor-texto-secundario);
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.botao-cta {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--cor-secundaria), #7ab800);
+    color: #000;
+    padding: 14px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: var(--transicao);
+}
+
+.botao-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.amazondevs-imagem {
+    flex: 1;
+    min-width: 300px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.amazondevs-imagem img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.amazondevs-imagem:hover img {
+    transform: scale(1.05); /* Zoom sutil ao passar o mouse */
+}
+
+/* ===== ÍCONES FLUTUANTES ===== */
+.icon {
+    position: fixed;
+    z-index: 1000;
+    cursor: pointer;
+    transition: var(--transicao);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.icon:hover {
+    transform: scale(1.1);
+}
+
+.acessibilidade {
+    bottom: 20px;
+    left: 20px;
+    background-color: var(--cor-secundaria);
+}
+
+.whatsapp {
+    bottom: 20px;
+    right: 20px;
+    border: 2px solid rgb(255, 255, 255);
+}
+
+.icon .img-aces {
+    width: 30px;
+    height: 30px;
+}
+
+.icon .img-wpp {
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== MODAL DE ACESSIBILIDADE ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-conteudo {
+    background-color: var(--cor-fundo);
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+}
+
+.fechar-modal {
+    padding: 5px;
+    border-radius: 10px;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--cor-secundaria);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--cor-texto);
+}
+
+/* Contraste alto */
+body.contraste-alto {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+body.contraste-alto a {
+    color: #ff0 !important;
+}
+
+body.contraste-alto .btn,
+body.contraste-alto .botao-cta {
+    background-color: #fff !important;
+    color: #000 !important;
+}
+
+/* Estilo para botões no modal */
+#modal-acessibilidade #aumentar-fonte, #diminuir-fonte, #alto-contraste, #resetar-acessibilidade {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--cor-secundaria);
+    color: #000;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+#modal-acessibilidade button:hover {
+    background-color: #8bc400;
+}
+
+
+/* ===== SEÇÃO DE CONTATO ===== */
+#contatos form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#contatos input,
+#contatos textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #0e2a45;
+    color: var(--cor-texto);
+    border: 1px solid #2d4a6a;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transicao);
+}
+
+#contatos input:focus,
+#contatos textarea:focus {
+    outline: none;
+    border-color: var(--cor-secundaria);
+    background-color: #13395c;
+}
+
+#contatos textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+#contatos button.botao-cta {
+    align-self: flex-start;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Responsividade adicional para inputs */
+@media (max-width: 600px) {
+    #contatos input,
+    #contatos textarea {
+        font-size: 0.95rem;
+    }
+
+    #contatos button.botao-cta {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* ===== RODAPÉ ===== */
+footer {
+    background-color: #222;
+    color: var(--cor-texto);
+    padding: 40px 0 20px;
+    margin-top: 80px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    color: var(--cor-destaque);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: var(--cor-secundaria);
+}
+
+.footer-section p, 
+.footer-section a {
+    margin-bottom: 12px;
+    color: var(--cor-texto-secundario);
+    text-decoration: none;
+    display: block;
+    transition: var(--transicao);
+}
+
+.footer-section a:hover {
+    color: var(--cor-secundaria);
+}
+
+.footer-section i {
+    margin-right: 10px;
+    width: 20px;
+    color: var(--cor-secundaria);
+}
+
+/* Formulário de login */
+.footer-section.login form {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-section.login input {
+    padding: 12px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #333;
+    color: var(--cor-texto);
+}
+
+.footer-section.login input:focus {
+    outline: 2px solid var(--cor-secundaria);
+}
+
+.footer-section.login button {
+    padding: 12px;
+    background-color: var(--cor-secundaria);
+    border: none;
+    color: #000;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: var(--transicao);
+}
+
+.footer-section.login button:hover {
+    background-color: #8bc400;
+}
+
+.footer-section.login p {
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.footer-section.login p a {
+    color: var(--cor-secundaria);
+    font-weight: bold;
+    display: inline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+    color: #999;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .barranav ul {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        background-color: var(--cor-primaria);
+        width: 100%;
+        height: calc(100vh - 80px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        transition: left 0.3s ease;
+    }
+
+    .barranav ul.ativo {
+        left: 0;
+    }
+
+    .content h1 {
+        font-size: 2rem;
+    }
+
+    .content h2 {
+        font-size: 1.1rem;
+    }
+
+    .amazondevs-hero {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .content h1 {
+        font-size: 1.8rem;
+    }
+
+    .amazondevs-texto h1 {
+        font-size: 1.8rem;
+    }
+
+    .icon {
+        width: 45px;
+        height: 45px;
+        bottom: 15px;
+    }
+
+    .icon img {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 1s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.4s; }
+.delay-3 { animation-delay: 0.6s; }
